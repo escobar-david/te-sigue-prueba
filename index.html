@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Prueba: que la app te siga</title>
+<style>
+:root{--fondo:#FAF7F0;--sup:#FFF;--linea:#D9D1C2;--texto:#1E1C18;--texto2:#5C5548;--acento:#006F68;--sobre:#FFF;--suave:#DCF0EC;--relleno:#EFE9DD;--peligro:#B3261E;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--fondo:#0E1113;--sup:#171B1E;--linea:#343B40;--texto:#F1EFEA;--texto2:#B4B9BC;--acento:#4FD1C5;--sobre:#06201E;--suave:#12332F;--relleno:#242A2E;--peligro:#FF8A80;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.45 system-ui,Roboto,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 32px}h1{font-size:24px;line-height:1.2;margin:0 0 8px}h2{font-size:18px;margin:24px 0 8px}p{margin:0 0 12px}.sub{color:var(--texto2)}
+button{font:inherit;font-weight:650;min-height:48px;padding:10px 16px;border-radius:12px;border:0;background:var(--relleno);color:var(--texto);cursor:pointer}button.pri{background:var(--acento);color:var(--sobre)}button:disabled{opacity:.5}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.modo{display:block;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;background:var(--sup);border:1px solid var(--linea);font-weight:400}.modo b{display:block;font-size:18px;color:var(--acento)}
+textarea{width:100%;min-height:180px;font:14px/1.4 ui-monospace,Consolas,monospace;padding:12px;border-radius:12px;border:1px solid var(--linea);background:var(--sup);color:var(--texto)}
+.texto{background:none;color:var(--acento);padding:10px 0}.error{color:var(--peligro);font-weight:600}
+#tocar{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--fondo)}
+#hoja{flex:1;overflow-y:auto;padding:16px 16px 50vh;position:relative}
+.sec{font-weight:700;color:var(--texto2);margin:22px 0 4px}.sec:first-child{margin-top:0}
+.ln{display:flex;flex-wrap:wrap;font-size:19px;line-height:1.3;margin:0 0 6px;padding:2px 6px;border-radius:8px}.ln.va{background:var(--suave)}
+.sg{white-space:pre;display:inline-flex;flex-direction:column}.ac{font-weight:700;color:var(--acento);min-height:1.35em;padding:0 3px 0 0;border-radius:6px;font-size:18px}
+button.ac{min-height:0;background:none;text-align:left;padding:3px 5px;margin-left:-5px;align-self:flex-start}button.ac.on{background:var(--acento);color:var(--sobre)}
+.ln.solo{gap:4px 22px}.ln.solo .sg>span:last-child{display:none}
+#pie{border-top:1px solid var(--linea);background:var(--sup);padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+#estado{font-size:20px;font-weight:700;margin:0;min-height:1.4em}#oi{margin:0 0 8px;color:var(--texto2);min-height:1.45em}
+.fila{display:flex;gap:8px;margin-top:8px}.fila button{flex:1;padding:10px 8px}#nivel{height:6px;border-radius:3px;background:var(--relleno);overflow:hidden;margin:0 0 8px}#nivel i{display:block;height:100%;width:0;background:var(--acento)}
+pre{white-space:pre-wrap;background:var(--sup);border:1px solid var(--linea);border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,Consolas,monospace}
+</style>
+</head>
+<body>
+<main id="inicio">
+  <h1>Que la app te siga</h1>
+  <p class="sub">Prueba suelta, aparte de la app. Escucha aquí mismo, en el aparato: no graba ni manda nada.</p>
+  <h2>¿Qué quieres probar?</h2>
+  <button class="modo" id="mSin"><b>Toco yo</b>Marca el acorde por donde vas mientras tocas la guitarra. También puedes decirle a qué parte ir.</button>
+  <button class="modo" id="mCon"><b>Suena un acompañamiento</b>Lo manejas hablando: «guitarra, coro», «guitarra, pausa».</button>
+  <p id="carga" class="sub" role="status"></p><p id="error" class="error" role="alert"></p>
+  <h2>Canción</h2>
+  <p id="cual" class="sub"></p>
+  <button class="texto" id="pegar">Pegar otra</button>
+  <div id="cajaPegar" hidden><label for="txt">Pega un cifrado con sus partes, como [Verso] y [Coro]. Se queda en este aparato.</label><textarea id="txt" autocomplete="off" spellcheck="false" data-bwignore="true" data-lpignore="true" data-1p-ignore="true"></textarea><div class="fila"><button class="pri" id="usar">Usar esta</button><button id="ejemplo">Volver al ejemplo</button></div></div>
+</main>
+<div id="tocar" hidden>
+  <div id="hoja"></div>
+  <div id="pie">
+    <p id="estado" role="status"></p><p id="oi"></p><div id="nivel"><i></i></div>
+    <div class="fila"><button class="pri" id="pausa">Empezar</button><button id="fin">Terminar</button></div>
+    <div class="fila"><button id="noEntendio">No me entendió</button><button id="sola">Se activó sola</button></div>
+  </div>
+</div>
+<main id="resumen" hidden>
+  <h1>Listo</h1><p>Cópialo y pégamelo en la conversación.</p><pre id="res"></pre>
+  <div class="fila"><button class="pri" id="copiar">Copiar resultado</button><button id="otra">Probar otra vez</button></div>
+</main>
+<script src="te-sigue.js?v=mya688ps"></script>
+</body>
+</html>
